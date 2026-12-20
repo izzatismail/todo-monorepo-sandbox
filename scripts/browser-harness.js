@@ -32,6 +32,13 @@
       r.activeBelongsToFirstItem =
         r.activeIsCheckbox && rowText(active.closest('li')) === 'first';
       r.firstIsDone = $('list').children[0].className === 'done';
+    } else if (step === 'literal-html') {
+      add('<b>x</b>');
+      add('<img src=x onerror=document.body.setAttribute("pwned","1")>');
+      r.rows = Array.prototype.map.call($('list').children, rowText);
+      r.injectedElements = $('list').querySelectorAll('b, img').length;
+      r.pwned = document.body.hasAttribute('pwned');
+      r.ariaLabel = $('list').children[0].querySelector('button').getAttribute('aria-label');
     } else if (step === 'delete-focus') {
       add('first');
       $('list').children[0].querySelector('button').click();

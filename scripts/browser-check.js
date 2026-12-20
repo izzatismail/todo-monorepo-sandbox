@@ -88,6 +88,13 @@ try {
   check('M1: focus stays on the toggled checkbox', r.focusedBefore && r.activeBelongsToFirstItem, r);
   check('toggle marked the item done', r.firstIsDone === true, r);
 
+  r = run('literal-html', 'e');
+  check(
+    'm4/AC-5: HTML in item text is shown literally, nothing injected or executed',
+    r.rows[0] === '<b>x</b>' && r.rows[1].startsWith('<img') && r.injectedElements === 0 && r.pwned === false,
+    r,
+  );
+
   r = run('delete-focus', 'b');
   check('delete removes the row and returns focus to the input', r.activeIsInput && r.rowCount === 0, r);
 
