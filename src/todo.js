@@ -72,7 +72,7 @@
       Number.isInteger(item.id) &&
       item.id > 0 &&
       typeof item.text === 'string' &&
-      item.text.length > 0 &&
+      item.text.trim().length > 0 &&
       item.text.length <= MAX_LENGTH &&
       typeof item.done === 'boolean'
     );

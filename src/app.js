@@ -31,13 +31,14 @@
     notice.textContent = 'Saved items could not be loaded.';
   }
 
+  // A successful save clears any earlier notice (load or save failure).
   function persist() {
-    if (!storage.save(items)) {
-      notice.textContent = 'Changes could not be saved.';
-    }
+    notice.textContent = storage.save(items) ? '' : 'Changes could not be saved.';
   }
 
-  function render() {
+  // focusId: id of the item whose checkbox should keep keyboard focus after the list is rebuilt.
+  function render(focusId) {
+    var toFocus = null;
     list.textContent = '';
     items.forEach(function (item) {
       var li = document.createElement('li');
@@ -52,8 +53,11 @@
       box.addEventListener('change', function () {
         items = todo.toggle(items, item.id);
         persist();
-        render();
+        render(item.id);
       });
+      if (item.id === focusId) {
+        toFocus = box;
+      }
       var text = document.createElement('span');
       text.textContent = item.text;
       label.appendChild(box);
@@ -74,6 +78,10 @@
       li.appendChild(del);
       list.appendChild(li);
     });
+
+    if (toFocus) {
+      toFocus.focus();
+    }
 
     var counts = todo.remaining(items);
     empty.hidden = counts.total !== 0;

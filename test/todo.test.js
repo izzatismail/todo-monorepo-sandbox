@@ -119,6 +119,7 @@ test('parse rejects corrupted or invalid data (FR-9, AC-6)', () => {
     '[1,2]',
     '[null]',
     '[{"id":1,"text":"","done":false}]',
+    '[{"id":1,"text":"   ","done":false}]',
     '[{"id":0,"text":"a","done":false}]',
     '[{"id":1.5,"text":"a","done":false}]',
     '[{"id":1,"text":"a","done":"no"}]',
