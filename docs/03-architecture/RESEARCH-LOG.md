@@ -7,8 +7,8 @@ Method: web search restricted to official domains (summaries of results, not ful
 |---|---|---|---|
 | 1 | `type="module"` scripts fail on `file://` (CORS, opaque origin); local server needed | developer.mozilla.org: JavaScript modules guide; "Reason: CORS request not HTTP" | Yes |
 | 2 | CSP can be set via `<meta http-equiv>`; `default-src 'none'` with `script-src 'self'` is valid; inline scripts blocked; meta does not support all CSP features | developer.mozilla.org: CSP guide, `default-src` reference | Yes |
-| 3 | `'self'` CSP matching behaves correctly when the page is opened from `file://` | none found | **No — from memory, unverified. Test in a real browser; if it blocks our own scripts, serve over http or drop the meta CSP and document it.** |
-| 4 | `localStorage` works from `file://` pages in target browsers (notably Safari) | none checked | **No — from memory, unverified. Test in a real browser.** |
+| 3 | `'self'` CSP matching behaves correctly when the page is opened from `file://` | none found | **Yes in Chrome, 2026-12-21** (headless run: scripts ran under the CSP on `file://`; inline script blocked with it, ran without). Safari/Firefox NOT tested. |
+| 4 | `localStorage` works from `file://` pages in target browsers (notably Safari) | none checked | **Yes in Chrome, 2026-12-21** (items persisted across separate page loads on `file://`). Safari/Firefox NOT tested. |
 | 5 | Use `textContent`, not `innerHTML`, for user text; `innerHTML` is a common XSS vector | developer.mozilla.org: `Node.textContent`, `Element.innerHTML` | Yes |
 | 6 | ESLint flat config: `eslint.config.js`; `languageOptions.sourceType` accepts `commonjs`; globals come from the `globals` package; config file format must match package.json module type | eslint.org docs (language options, configuration files, migration guide, `docs/latest`) | Yes (docs/latest; exact v10 pages not individually confirmed) |
 | 7 | eslint 10.17.0, @eslint/js 10.0.1, globals 17.15.0: MIT; engines ok for Node 26 | `npm view` run locally | Yes |
