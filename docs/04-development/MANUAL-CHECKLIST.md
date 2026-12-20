@@ -11,16 +11,16 @@ Legend: PASS (observed) · NOT RUN
 | AC-4 empty/whitespace adds nothing | PASS | `"   "` added no row |
 | AC-5 `<b>x</b>` shown literally | PASS | row text is `<b>x</b>`, zero `<b>` elements in list |
 | AC-6 corrupted storage loads empty list, no errors | PASS | notice "Saved items could not be loaded.", empty message visible, no script errors |
-| AC-7 unit tests and lint pass | PASS locally | 23 tests, lint exit 0. CI not set up yet |
+| AC-7 unit tests and lint pass | PARTIAL | 34 tests, lint exit 0 locally. "In CI" not met: no CI yet (review M2) |
 | CSP works on `file://` (RESEARCH-LOG #3) | PASS in Chrome | app scripts ran; negative test: inline script blocked with CSP, ran without |
 | `localStorage` on `file://` (RESEARCH-LOG #4) | PASS in Chrome | persisted across separate page loads |
 | `maxlength` 200 on input | PASS | attribute read as 200 |
 | Visual match to DESIGN.md | PASS (visual) | screenshots of light and dark themes reviewed |
 | Safari, Firefox, mobile browsers | **NOT RUN** | CSP and storage behaviour on `file://` unverified outside Chrome |
-| Keyboard-only operation (Tab, Space, Enter) | **DEFECT FOUND (M1)** | Toggling a checkbox rebuilds the list and focus drops to `<body>`. Repro: load the app with two items, focus the first checkbox, activate it (Space or click), then read `document.activeElement`: it is `BODY`. Re-check after the fix: focus must stay on that item's checkbox. |
+| Keyboard-only operation (Tab, Space, Enter) | **M1 FIXED, partly verified** | After fix round 1, `npm run check:browser` shows focus stays on the toggled checkbox (same event path via `click()`; real key presses, Tab order and screen readers NOT run). Original defect: | Toggling a checkbox rebuilds the list and focus drops to `<body>`. Repro: load the app with two items, focus the first checkbox, activate it (Space or click), then read `document.activeElement`: it is `BODY`. Re-check after the fix: focus must stay on that item's checkbox. |
 | Screen reader behaviour (labels, live regions) | **NOT RUN** | |
 | Touch target size and 320 px width / 200% zoom | **NOT RUN** | |
-| Storage-full ("Changes could not be saved.") | covered by unit test only | not shown in a browser |
+| Save failure ("Changes could not be saved.") and clearing of both notices | PASS in Chrome | `npm run check:browser`: simulated `setItem` failure shows the notice; next successful save clears it; load-failure notice also cleared by the next successful save (Q1) |
 
 Note: "Changes could not be saved." is a notice the design did not specify. It was added so a failed save is not silent; flagged for review.
 

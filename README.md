@@ -9,6 +9,8 @@ Open `index.html` in a browser.
 ```
 npm install      # dev tooling only (eslint)
 npm run lint
-npm test         # Node built-in test runner
+npm test         # Node built-in test runner (logic, storage, lint-rule guards)
+npm run check:browser   # runs the real app in headless Chrome from a temp copy (needs Chrome; exit 2 if not found)
 ```
-Status: tests and lint pass locally; verified in headless Chrome only (see `docs/04-development/MANUAL-CHECKLIST.md`).
+Node: ^20.19, ^22.13 or >=24 (ESLint requirement).
+Status: tests, lint and the browser check pass locally; verified in headless Chrome only (see `docs/04-development/MANUAL-CHECKLIST.md`).
