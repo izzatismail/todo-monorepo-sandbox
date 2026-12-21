@@ -73,3 +73,9 @@ Target browser versions (PRD unknown): design uses only widely supported CSS (fl
 2. Approve the unconfirmed delete, or ask for a confirm step.
 3. Approve the "Saved items could not be loaded." notice, or keep silent fallback.
 4. Approve the palette above, or request another accent colour.
+
+## 10. Clarifications (2026-12-21, from the TASK-001 review; no design change)
+- Dark-mode "Add" button: text `#141414` on accent `#6fc4aa` (about 8.9:1, computed from the palette in section 3). The light-mode button is white on `#2b6a58` (6.4:1).
+- The optional hint for empty input (section 4) is not implemented; nothing is shown, as the design allows.
+- Notices: "Saved items could not be loaded." and "Changes could not be saved." (the latter approved by the user 2026-12-21) are cleared by the next successful save.
+- Keyboard: after toggling an item, focus stays on that item's checkbox (fixed in fix round 1).

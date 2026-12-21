@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'"
+    />
+    <title>To-do</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>To-do</h1>
+
+      <form id="add-form" autocomplete="off">
+        <label for="new-item" class="visually-hidden">New item</label>
+        <input id="new-item" type="text" maxlength="200" placeholder="What needs doing?" />
+        <button type="submit">Add</button>
+      </form>
+
+      <p id="notice" class="muted" role="status"></p>
+
+      <ul id="list"></ul>
+
+      <p id="empty" class="muted" hidden>Nothing to do. Add your first item above.</p>
+      <p id="counter" class="muted" aria-live="polite"></p>
+    </main>
+
+    <script src="src/todo.js"></script>
+    <script src="src/storage.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

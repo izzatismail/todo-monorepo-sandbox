@@ -1,0 +1,20 @@
+{
+  "name": "todo-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimalist to-do list (HQ pilot)",
+  "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test",
+    "check:browser": "node scripts/browser-check.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0"
+  }
+}
