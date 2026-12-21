@@ -12,5 +12,5 @@ npm run lint
 npm test         # Node built-in test runner (logic, storage, lint-rule guards)
 npm run check:browser   # runs the real app in headless Chrome from a temp copy (needs Chrome; exit 2 if not found)
 ```
-Node: ^20.19, ^22.13 or >=24 (ESLint requirement).
+Node: ^22.13 or >=24 (Node 20 is end-of-life; ESLint 10 itself accepts ^20.19, ^22.13 or >=24).
 Status: tests, lint and the browser check pass locally; verified in headless Chrome only (see `docs/04-development/MANUAL-CHECKLIST.md`).

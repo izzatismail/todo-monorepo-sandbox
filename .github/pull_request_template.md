@@ -4,7 +4,7 @@
 ## Task
 - Task ID: TASK-NNN
 - Project: <PROJECT-CODE>
-- Approval: APR-NNN (HEAD <short sha>)
+- Approval: APR-NNN
 
 ## Changes
 -
