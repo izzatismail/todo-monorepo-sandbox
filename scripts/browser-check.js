@@ -11,6 +11,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const { pathToFileURL } = require('node:url');
 
 const root = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 
@@ -67,7 +68,7 @@ function run(step, profile) {
       `--user-data-dir=${path.join(tmp, 'profile-' + profile)}`,
       '--virtual-time-budget=4000',
       '--dump-dom',
-      `file://${path.join(tmp, 'index.html')}?step=${step}`,
+      `${pathToFileURL(path.join(tmp, 'index.html')).href}?step=${step}`,
     ],
     { encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'ignore'] },
   );
