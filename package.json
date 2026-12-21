@@ -9,7 +9,7 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "test": "node --test test/",
+    "test": "node --test",
     "check:browser": "node scripts/browser-check.js"
   },
   "devDependencies": {
