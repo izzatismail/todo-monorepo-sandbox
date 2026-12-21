@@ -11,7 +11,7 @@ Legend: PASS (observed) · NOT RUN
 | AC-4 empty/whitespace adds nothing | PASS | `"   "` added no row |
 | AC-5 `<b>x</b>` shown literally | PASS | row text is `<b>x</b>`, zero `<b>` elements in list |
 | AC-6 corrupted storage loads empty list, no errors | PASS | notice "Saved items could not be loaded.", empty message visible, no script errors |
-| AC-7 unit tests and lint pass | PARTIAL | 34 tests, lint exit 0 locally. "In CI" not met: no CI yet (review M2) |
+| AC-7 unit tests and lint pass | PASS | 34 tests, lint exit 0 locally; in CI: PR run 50729923465 at 09c1174 and push run on main at 2bd6592 both green (an earlier run, 50714620817, failed on `node --test test/` under Node 24 and was fixed) |
 | CSP works on `file://` (RESEARCH-LOG #3) | PASS in Chrome | app scripts ran; negative test: inline script blocked with CSP, ran without |
 | `localStorage` on `file://` (RESEARCH-LOG #4) | PASS in Chrome | persisted across separate page loads |
 | `maxlength` 200 on input | PASS | attribute read as 200 |

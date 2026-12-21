@@ -5,7 +5,7 @@
   "description": "Minimalist to-do list (HQ pilot)",
   "license": "MIT",
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
+    "node": "^22.13.0 || >=24"
   },
   "scripts": {
     "lint": "eslint .",
