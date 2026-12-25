@@ -1,0 +1,47 @@
+# Secrets and signing material (both old repos plus the project standard)
+.env
+.env.*
+.envrc
+!.env.example
+secrets/
+*.key
+*.pem
+*.p12
+*.p8
+*.mobileprovision
+*.keystore
+*.jks
+keystore.properties
+local.properties
+# An .xcconfig that holds keys must be named *.secrets.xcconfig or *.local.xcconfig
+*.secrets.xcconfig
+*.local.xcconfig
+
+# Local UI-check screenshots (project standard)
+.evidence/
+
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+hs_err_pid*
+
+# iOS / Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+*.xcresult
+*.ipa
+*.dSYM/
+
+# Web
+node_modules/
+
+# IDE, OS and logs
+.idea/
+*.iml
+.DS_Store
+*.log
