@@ -8,7 +8,7 @@
   - Web: plain HTML/CSS/JavaScript; npm for dev tooling.
   - Android: Kotlin, MVVM, Jetpack Compose (user decision 2026-12-21).
   - iOS: Swift and SwiftUI.
-  - Android and iOS both use MVVM with clean architecture and use cases (user decision 2026-12-25).
+  - Android and iOS will both use MVVM with clean architecture and use cases (decided 2026-12-25, not built yet).
 - Data [A]: on-device only (web uses localStorage). No accounts, no server.
 - Requirements [A]: Android reuses the web pilot's functional scope and acceptance criteria (user decision 2026-12-21).
 - Repo: one repo, `todo-monorepo-sandbox`, with `web/`, `android/`, `ios/` and `docs/`. See `docs/04-development/MONOREPO-MIGRATION.md`.

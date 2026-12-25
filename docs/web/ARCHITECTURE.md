@@ -1,5 +1,12 @@
 # ARCHITECTURE — TODO-WEB
 
+> **Note (added 2026-12-25, TASK-008, monorepo move):**
+> - Paths in this document are relative to `web/` (for example `index.html` means `web/index.html`).
+> - The `web/.gitignore` listed under Files was replaced by the repo-root `.gitignore`.
+> - The "PROPOSED" status below is historical. The app has shipped.
+> - The research-basis paragraph calls the CSP and `localStorage` behaviour on `file://` unverified. The research log (`docs/03-architecture/RESEARCH-LOG.md`, items 3 and 4) records both as verified in Chrome on 2026-12-21; Safari and Firefox were not tested.
+> - The original text below is unchanged.
+
 Status: **PROPOSED — plan v1, pending user review (dev-dependency approval APR-003)**
 Task: TASK-001 · Role: Staff Developer · 2026-12-20
 Basis: approved PRD v1, approved design v1. Legend: [A] approved · [P] proposed · [V] verified · [U] unknown
