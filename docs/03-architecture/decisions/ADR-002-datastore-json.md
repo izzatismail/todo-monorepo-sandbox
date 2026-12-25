@@ -1,6 +1,8 @@
-# ADR-001: Store the list with DataStore and JSON
+# ADR-002: Store the list with DataStore and JSON
 
 Status: **APPROVED v2** (APR-015, with the implementation plan; its condition on okio and `kotlinx.serialization` is met) · Date: 2026-12-24 · Task: TASK-003
+
+Formerly ADR-001 in `todo-android`.
 
 ## Context
 The app stores one short list on the device. It must survive restarts and reboots (FR-4), start empty with a notice when data cannot be loaded (FR-9, FR-10), and let the first save replace corrupted data (FR-10). NFR-5 limits runtime libraries to Kotlin, AndroidX/Jetpack and Compose. AC-7 needs storage-failure tests that can run in CI, where emulator tests are out of scope.

@@ -1,6 +1,6 @@
 # Architecture — TODO-AND
 
-Describes what was built. Decisions and reasons are in [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) (section 4) and [ADR-001](decisions/ADR-001-datastore-json.md). Task: TASK-003.
+Describes what was built. Decisions and reasons are in [PLAN-TASK-003.md](../04-development/PLAN-TASK-003.md) (section 4) and [ADR-002](../03-architecture/decisions/ADR-002-datastore-json.md). Task: TASK-003.
 
 ## Shape
 
@@ -14,7 +14,7 @@ MainActivity -> TodoScreen -> TodoViewModel (one per screen)
                                      DataStoreTodoRepository -> todos.json (no-backup directory)
 ```
 
-Sources are under `app/src/main/java/` in the app's package.
+Sources are under `android/app/src/main/java/` in the app's package. Other paths here are relative to `android/`.
 
 | File | Responsibility |
 |---|---|
@@ -48,7 +48,7 @@ Sources are under `app/src/main/java/` in the app's package.
 
 ## Build and check
 
-Set `ANDROID_HOME` to the Android SDK and `JAVA_HOME` to a JDK 21 in the environment.
+Run from `android/`; the full list of checks is in [DEVELOPMENT.md](DEVELOPMENT.md). Set `ANDROID_HOME` to the Android SDK and `JAVA_HOME` to a JDK 21 in the environment.
 
 ```bash
 ./gradlew --no-daemon spotlessCheck :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
@@ -60,7 +60,7 @@ scripts/check-no-internet.sh app/build/outputs/apk/debug/app-debug.apk
 
 ## Not covered
 
-Release build and signing, CI, and any API level below 37 are untested.
+Release build and signing, and any API level below 37, are untested. CI ran green on `43f76cb` in `todo-android`, before the repos were merged.
 
 ## Resolved libraries and size
 
@@ -196,7 +196,7 @@ androidx.compose.ui:ui-tooling:1.12.1
 
 ## Approved documents: current versions
 
-APR-015 approved these by hash. Both have changed since:
+APR-015 approved these by hash. Both have changed since. TASK-008 renamed `IMPLEMENTATION-PLAN.md` to `docs/04-development/PLAN-TASK-003.md`, and `decisions/ADR-001-datastore-json.md` to `docs/03-architecture/decisions/ADR-002-datastore-json.md`. The hashes below are the ones taken before that move; the ADR's number line was edited afterwards, so its current hash differs.
 
 | Document | SHA-256 now | Changed since approval |
 |---|---|---|
