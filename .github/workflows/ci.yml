@@ -1,0 +1,187 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  changes:
+    name: Find affected platforms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.filter.outputs.android }}
+      ios: ${{ steps.filter.outputs.ios }}
+      web: ${{ steps.filter.outputs.web }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: filter
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          android=false; ios=false; web=false
+          # --no-renames: a file moved between platforms counts for both.
+          # An empty BASE would compare HEAD with itself and find nothing, so it must run everything.
+          if [ -n "$BASE" ] && files=$(git diff --name-only --no-renames "$BASE...HEAD"); then
+            while IFS= read -r f; do
+              case "$f" in
+                "") ;;
+                android/*) android=true ;;
+                ios/*) ios=true ;;
+                web/*) web=true ;;
+                shared/*|.github/*) android=true; ios=true; web=true ;; # before *.md on purpose
+                docs/*|*.md) ;;
+                *) android=true; ios=true; web=true ;; # anything unknown
+              esac
+            done <<< "$files"
+          else
+            android=true; ios=true; web=true # no usable base commit: run everything
+          fi
+          printf 'android=%s\nios=%s\nweb=%s\n' "$android" "$ios" "$web" | tee -a "$GITHUB_OUTPUT"
+  android:
+    name: Android (format, lint, unit tests, debug build)
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Everything needed is preinstalled on the runner image. Nothing is downloaded here:
+      # if the image drops a package, this step fails and says which one.
+      - name: Use the runner's JDK 21 and Android SDK
+        run: |
+          test -x "${JAVA_HOME_21_X64:-}/bin/java" || { echo "::error::JDK 21 is not on this runner image"; exit 1; }
+          for file in platforms/android-37.0/android.jar build-tools/36.0.0/aapt2; do
+            test -s "${ANDROID_HOME:-}/$file" || { echo "::error::Android SDK file missing on this runner image: $file"; exit 1; }
+          done
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+      # Official SHA-256 of the Gradle 9.6.0 wrapper jar (gradle.org/release-checksums).
+      # Must run before any gradlew command. Update it together with the Gradle version.
+      - name: Verify the Gradle wrapper jar
+        run: echo "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check --strict
+      - name: Format check, lint, unit tests, debug build
+        run: ./gradlew --no-daemon spotlessCheck :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:compileDebugAndroidTestKotlin
+      - name: Check that the app has no INTERNET permission
+        run: scripts/check-no-internet.sh app/build/outputs/apk/debug/app-debug.apk
+  ios:
+    name: iOS (format, lint, build, UI test compile)
+    needs: changes
+    # Never on a private repo, where macOS runners cost money. CI gate then fails, on purpose.
+    if: needs.changes.outputs.ios == 'true' && !github.event.repository.private
+    runs-on: xcode-27 # standard runner, free for public repos; never use the billed xcode-27-xlarge
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Preinstalled on the runner image. The default there is another version, so it is named here.
+      - name: Check that Xcode 27.2 is on this runner image
+        run: |
+          test -x "$DEVELOPER_DIR/usr/bin/xcodebuild" || { echo "::error::Xcode 27.2 is not on this runner image"; exit 1; }
+          xcodebuild -version
+      - name: Format check and lint
+        run: scripts/check-format.sh
+      - name: Debug build, compile unit and UI tests
+        run: xcodebuild -project sandbox.xcodeproj -scheme sandbox -derivedDataPath build -destination 'generic/platform=iOS Simulator' build-for-testing
+      - name: Check that the app uses no networking API
+        run: scripts/check-no-network.sh build/Build/Products/Debug-iphonesimulator/sandbox.app
+  ios-tests:
+    name: iOS (unit tests)
+    needs: changes
+    # Never on a private repo, where macOS runners cost money. CI gate then fails, on purpose.
+    if: needs.changes.outputs.ios == 'true' && !github.event.repository.private
+    runs-on: xcode-27 # standard runner, free for public repos; never use the billed xcode-27-xlarge
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Preinstalled on the runner image. The default there is another version, so it is named here.
+      - name: Check that Xcode 27.2 is on this runner image
+        run: |
+          test -x "$DEVELOPER_DIR/usr/bin/xcodebuild" || { echo "::error::Xcode 27.2 is not on this runner image"; exit 1; }
+          xcodebuild -version
+      # The simulator must not be older than the app's minimum iOS version.
+      - name: Unit tests on a simulator
+        run: xcodebuild -project sandbox.xcodeproj -scheme sandbox -derivedDataPath build -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' -only-testing:sandboxTests test
+  web:
+    name: Web (lint and unit tests)
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+  web-browser:
+    name: Web (browser check in Chrome)
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run check:browser
+  gate:
+    name: CI gate
+    needs: [changes, android, ios, ios-tests, web, web-browser]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # GitHub counts a skipped job as success, so each result is compared with what the filter asked for.
+      - name: Check that every needed job ran and passed
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          ANDROID: ${{ needs.changes.outputs.android }}:${{ needs.android.result }}
+          IOS: ${{ needs.changes.outputs.ios }}:${{ needs.ios.result }}
+          IOS_TESTS: ${{ needs.changes.outputs.ios }}:${{ needs.ios-tests.result }}
+          WEB: ${{ needs.changes.outputs.web }}:${{ needs.web.result }}
+          WEB_BROWSER: ${{ needs.changes.outputs.web }}:${{ needs.web-browser.result }}
+        run: |
+          ok=true
+          [ "$CHANGES" = success ] || { echo "::error::changes: $CHANGES"; ok=false; }
+          for r in "android:$ANDROID" "ios:$IOS" "ios-tests:$IOS_TESTS" "web:$WEB" "web-browser:$WEB_BROWSER"; do
+            case "${r#*:}" in
+              true:success|false:skipped) echo "ok $r" ;;
+              *) echo "::error::$r"; ok=false ;;
+            esac
+          done
+          [ "$ok" = true ]
