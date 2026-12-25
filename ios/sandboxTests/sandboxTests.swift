@@ -6,9 +6,10 @@
 //
 
 import Testing
+
 @testable import sandbox
 
-struct sandboxTests {
+struct SandboxTests {
 
     @Test func example() async throws {
         // Write your test here and use APIs like `#expect(...)` to check expected conditions.

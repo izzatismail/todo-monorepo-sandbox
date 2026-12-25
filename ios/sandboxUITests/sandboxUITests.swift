@@ -9,7 +9,7 @@ import Testing
 import XCUIAutomation
 
 @MainActor
-struct sandboxUITests {
+struct SandboxUITests {
     let app = XCUIApplication()
 
     init() {

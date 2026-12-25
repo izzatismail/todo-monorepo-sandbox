@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct sandboxApp: App {
+struct SandboxApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
