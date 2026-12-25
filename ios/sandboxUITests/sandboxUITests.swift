@@ -5,26 +5,13 @@
 //  Created by Mohd Izzat Ismail Hashim on 25/12/2026.
 //
 
-import Testing
-import XCUIAutomation
+import XCTest
 
-@MainActor
-struct SandboxUITests {
-    let app = XCUIApplication()
-
-    init() {
+final class SandboxUITests: XCTestCase {
+    @MainActor
+    func testLaunch() {
         // UI tests must launch the application that they test.
+        let app = XCUIApplication()
         app.launch()
     }
-
-    @Test func example() {
-        // Use APIs like `#expect(...)` to check expected conditions.
-
-        // XCUIAutomation Documentation
-        // https://developer.apple.com/documentation/xcuiautomation
-
-        // Swift Testing Documentation
-        // https://developer.apple.com/documentation/testing
-    }
-
 }
