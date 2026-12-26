@@ -12,4 +12,4 @@
 - Data [A]: on-device only (web uses localStorage). No accounts, no server.
 - Requirements [A]: Android reuses the web pilot's functional scope and acceptance criteria (user decision 2026-12-21).
 - Repo: one repo, `todo-monorepo-sandbox`, with `web/`, `android/`, `ios/` and `docs/`. See `docs/04-development/MONOREPO-MIGRATION.md`.
-- Docs: `docs/01-product/PRD-web.md` and `PRD-android.md` until they are merged into one PRD.
+- Docs: one PRD, `docs/01-product/PRD.md`, and one design set in `docs/02-design/`.

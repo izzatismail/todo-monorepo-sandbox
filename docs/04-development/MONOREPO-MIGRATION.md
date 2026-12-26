@@ -14,8 +14,8 @@ Code stays where it was, under `web/` or `android/`. `<p>` is `web` or `android`
 
 | Old (in its repo) | New |
 |---|---|
-| `docs/01-product/PRD.md` | `docs/01-product/PRD-<p>.md` (until one PRD replaces both) |
-| `docs/02-design/DESIGN.md`, `USER-FLOWS.md` | `docs/02-design/DESIGN-<p>.md`, `USER-FLOWS-<p>.md` (until merged) |
+| `docs/01-product/PRD.md` | `docs/01-product/PRD.md` (one PRD; first moved to `PRD-<p>.md`) |
+| `docs/02-design/DESIGN.md`, `USER-FLOWS.md` | `docs/02-design/DESIGN.md`, `USER-FLOWS.md`, plus `DESIGN-SYSTEM.md` (one set; first moved to `-<p>` files) |
 | `docs/00-overview/PROJECT-BRIEF.md` | `docs/00-overview/PROJECT-BRIEF.md` (one brief) |
 | `docs/03-architecture/ARCHITECTURE.md` | `docs/<p>/ARCHITECTURE.md` |
 | web `docs/03-architecture/TECH-STACK.md` | Last section of `docs/web/ARCHITECTURE.md` |
@@ -31,10 +31,13 @@ Code stays where it was, under `web/` or `android/`. `<p>` is `web` or `android`
 | `.github/` | Root `.github/` |
 | `.gitignore` files | Root `.gitignore` |
 
+## NFR numbers
+The merged PRD numbers non-functional requirements NFR-11 to NFR-17; its section 5 maps the old numbers. NFR numbers in documents written before the merge (including the architecture documents) are the old, per-platform ones. FR and AC numbers are unchanged.
+
 ## ADR numbers
 **"ADR-001" in Android documents written before TASK-008 means ADR-002.**
 
-Old plans and test results are not edited, so they keep the old file names.
+Old plans and test results are not edited, so they keep the old file names. The separate web and Android PRD and design files are in the Git history.
 
 ## Links broken by the moves
 Both documents were approved, so their text is unchanged.
