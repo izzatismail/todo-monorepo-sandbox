@@ -12,7 +12,7 @@ Light and dark follow the system setting; no in-app toggle, no dynamic colour.
 | text | #1a1a1a | #ececec |
 | muted | #666666 | #a0a0a0 |
 | accent | #2b6a58 | #6fc4aa |
-| on-accent (text on the accent button) | #ffffff | #141414 |
+| on-accent (name from the code; text on the accent button) | #ffffff | #141414 |
 | border (input and controls) | #8a8a8a | #7a7a7a |
 
 Contrast, computed for the web design and carried over to Android: text 16.7:1 light / 15.6:1 dark; muted 5.5:1 / 7.0:1; accent 6.1:1 / 8.9:1; control borders 3.3:1 / 4.3:1; on-accent on accent 6.4:1 light, about 8.9:1 dark. All meet WCAG AA (text 4.5:1, UI components 3:1).

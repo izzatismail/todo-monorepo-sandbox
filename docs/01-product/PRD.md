@@ -1,6 +1,6 @@
 # PRD — TODO (Simple To-Do List: web, Android, iOS)
 
-Status: **Version 2, one PRD for all platforms.** Merged from web PRD v1 (APR-001, 2026-12-20) and Android PRD v1 (APR-009, 2026-12-21). The user waived reading the merged text before it was written (APR-030).
+Status: **Version 2, one PRD for all platforms.** Merged from web PRD v1 (APR-001, 2026-12-20) and Android PRD v1 (APR-009, 2026-12-21). The user waived reading the merged text before it was written (APR-030). Written under APR-030: the user authorised the merge without reading the text. No new product decisions.
 Task: TASK-008 · Date: 2026-12-26
 Legend: [A] Approved by user · [P] Proposed in v1 and approved with that PRD (APR-001 web, APR-009 Android) · [I] Inferred · [U] Unknown
 "Platform difference:" marks where the platforms differ. A line without it applies to web and Android; iOS is covered by section 3.
@@ -40,7 +40,7 @@ iOS has the same scope (D-035).
 - FR-8 [P] Item text is displayed as plain text. Platform difference: web, never interpreted as HTML; Android, never interpreted as markup or HTML.
 - FR-9 [P] If stored data is unavailable or corrupted, the app starts with an empty list and does not crash. Platform difference: on web the stored data is localStorage.
 - FR-10 [P] A short notice is shown when stored data could not be loaded and when changes could not be saved; the notice clears on the next successful save; the first add after a corrupted load overwrites the corrupted data. (In the Android PRD v1; added for web in version 2, which already does this: web design, APR-002, and its clarifications of 2026-12-21.)
-  - Platform difference: Android never writes over a data file in a newer format version, and if the file could not be read at load time, items found later are kept and merged when saving (current behaviour; D-032). Web has no such handling.
+  - Platform difference: Android never writes over a data file in a newer format version, and if the file could not be read at load time, items found later are kept and merged when saving (current behaviour) (newer format: APR-016, D-032; merge after an unreadable load: TASK-003 plan section 4, APR-015). Web has no such handling.
 
 ## 5. Non-functional requirements
 Numbers are new in version 2, because web and Android used the same NFR numbers for different things. The last column gives the old numbers. iOS: not decided beyond the same scope and a UI matching Android (D-035).
@@ -52,7 +52,7 @@ Numbers are new in version 2, because web and Android used the same NFR numbers 
 | NFR-13 | [P] Accessibility. Platform difference: web, keyboard operable (Enter to add) and basic accessibility (labels, focus, contrast); Android, TalkBack-readable labels for every control and item, touch targets of at least 48dp, sufficient contrast, the on-screen keyboard's action key adds the item. | Web NFR-2 (part), Android NFR-3 |
 | NFR-14 | [P] Platform difference: web only. Works in current desktop and mobile browsers. | Web NFR-2 (part) |
 | NFR-15 | [P] Platform difference: Android only. The list and typed text survive screen rotation. | Android NFR-4 |
-| NFR-16 | [P] No network access and no third-party runtime dependencies. Platform difference: web, no network requests, no third-party runtime dependencies; Android, the app does not declare the INTERNET permission, no third-party runtime libraries beyond Kotlin, AndroidX/Jetpack and Compose, and each library and plugin version needs approval (Tier 2) in the plan. | Web NFR-3, Android NFR-5 |
+| NFR-16 | [P] No network access and no third-party runtime dependencies. Platform difference: web, no network requests, no third-party runtime dependencies; Android, the app does not declare the INTERNET permission, no third-party runtime libraries beyond Kotlin, AndroidX/Jetpack and Compose (approved exceptions and readings: okio and kotlinx.serialization, D-031; kotlinx-coroutines counted as Kotlin, D-032; full list in the [Android architecture document](../android/ARCHITECTURE.md)), and each library and plugin version needs approval (Tier 2) in the plan. | Web NFR-3, Android NFR-5 |
 | NFR-17 | [A] Stack and architecture. Platform difference: web, plain HTML, CSS, JavaScript, with dev tooling (lint, tests) via npm and each dev dependency needing approval (Tier 2); Android, MVVM architecture, details in the architecture document and ADRs. Clean architecture with use cases was decided later for Android and iOS (D-035) and is not built yet. | Web NFR-4, Android NFR-6 |
 
 ## 6. Out of scope (first release)
@@ -82,6 +82,8 @@ AC-1 to AC-7 apply to web and Android. iOS has the same scope (D-035); iOS-speci
 | Android storage mechanism and lint/format tooling | Storage: ADR-002. Tooling: see Android development |
 | Whether the emulator boots reliably on this Mac | See [Android test results](../04-development/TEST-RESULTS-android.md) |
 | CI for Android | In place: `.github/workflows/ci.yml` |
+
+The v1 "Next" sections are done and were removed.
 
 ## 9. Open questions
 None of these is decided by this document.

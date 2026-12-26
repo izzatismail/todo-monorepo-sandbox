@@ -1,6 +1,6 @@
 # DESIGN — TODO (web, Android, iOS)
 
-Status: **Version 2, one design for all platforms.** Merged from web DESIGN v1 (APR-002, 2026-12-20, with clarifications of 2026-12-21) and Android DESIGN v1 (APR-010, 2026-12-24, amended by APR-017, APR-018 and APR-019). The user waived reading the merged text before it was written (APR-030).
+Status: **Version 2, one design for all platforms.** Merged from web DESIGN v1 (APR-002, 2026-12-20, with clarifications of 2026-12-21) and Android DESIGN v1 (APR-010, 2026-12-24, amended by APR-017, APR-018 and APR-019). The user waived reading the merged text before it was written (APR-030). Written under APR-030: the user authorised the merge without reading the text. No new product decisions.
 Task: TASK-008 · Date: 2026-12-26
 Basis: [PRD](../01-product/PRD.md). Related: [USER-FLOWS](USER-FLOWS.md), [DESIGN-SYSTEM](DESIGN-SYSTEM.md).
 Legend: [A] approved requirement · [P] proposed in v1 and approved with that design · [V] verified by calculation · [U] unknown
@@ -78,7 +78,7 @@ Theme toggle, icons beyond "×", animations (beyond the web transition in sectio
 - Open questions are listed in the PRD, section 9.
 
 ## 8. Earlier decisions
-Approved with v1 (APR-002 web, APR-010 Android): the "n of m left" counter, delete without confirmation, the notices' wording and clearing rules, the palette, and reuse of the web design language on Android with no dynamic colour.
+Approved with v1 (APR-002 web, APR-010 Android): the "n of m left" counter, delete without confirmation, the load notice, the palette, and, in APR-010, the notices' wording and clearing rules and reuse of the web design language on Android with no dynamic colour. For web, the notice "Changes could not be saved." was approved separately on 2026-12-21, and the clearing rule was recorded in the clarifications of that date.
 
 ## 9. Wording
 | String | Where |
