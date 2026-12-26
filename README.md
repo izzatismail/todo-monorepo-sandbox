@@ -13,4 +13,4 @@ This is a pilot project. **No licence is granted.**
 On Android the app does not request the INTERNET permission, and backup is turned off, so the list does not move to a new phone.
 
 ## Documents
-Project documents are in [docs/](docs/). **One PRD and one design for all platforms are still pending.** Until then there are separate web and Android versions: `docs/01-product/PRD-web.md`, `PRD-android.md`, and the `-web` and `-android` files in `docs/02-design/`.
+Project documents are in [docs/](docs/). One set covers all platforms: the [PRD](docs/01-product/PRD.md), [design](docs/02-design/DESIGN.md), [user flows](docs/02-design/USER-FLOWS.md) and [design system](docs/02-design/DESIGN-SYSTEM.md). Platform differences are marked in them.

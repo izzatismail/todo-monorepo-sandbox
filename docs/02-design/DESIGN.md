@@ -1,81 +1,94 @@
-# DESIGN — TODO-WEB
+# DESIGN — TODO (web, Android, iOS)
 
-Status: **APPROVED v1 by user on 2026-12-20 (APR-002), including the counter, no-confirm delete, load-failure notice and palette**
-Task: TASK-001 · Role: Product Designer · Version 1 · 2026-12-20
-Basis: approved PRD v1 (minimalist theme, plain HTML/CSS/JS, no network requests).
-Legend: [A] approved requirement · [P] proposed design choice · [V] verified by calculation
+Status: **Version 2, one design for all platforms.** Merged from web DESIGN v1 (APR-002, 2026-12-20, with clarifications of 2026-12-21) and Android DESIGN v1 (APR-010, 2026-12-24, amended by APR-017, APR-018 and APR-019). The user waived reading the merged text before it was written (APR-030).
+Task: TASK-008 · Date: 2026-12-26
+Basis: [PRD](../01-product/PRD.md). Related: [USER-FLOWS](USER-FLOWS.md), [DESIGN-SYSTEM](DESIGN-SYSTEM.md).
+Legend: [A] approved requirement · [P] proposed in v1 and approved with that design · [V] verified by calculation · [U] unknown
+"Platform difference:" marks where web and Android differ. "(code)" marks current behaviour read from the code that neither v1 design stated.
+
+**iOS:** the UI matches Android (D-035). Where this document shows a platform difference, iOS is not listed; anything iOS-specific beyond D-035 and D-036 is not decided (PRD open question 5).
 
 ## 1. Principles [P]
-Minimal: one column, generous whitespace, one accent colour, no icons library, no images, no animations beyond a 120 ms colour/opacity transition (disabled under `prefers-reduced-motion`).
+- Minimal: one column, generous whitespace, one accent colour, no image assets, no decorative animation. The pilots share one fixed palette so they look related.
+- Platform difference: web uses no icons library and no animation beyond a 120 ms colour/opacity transition (disabled under `prefers-reduced-motion`); Android has no custom animation.
+- Platform difference: Android has a native feel through Compose Material components, with the fixed palette (no dynamic/wallpaper colour).
 
 ## 2. Layout (one screen) [P]
 ```
 +------------------------------------------+
-|  To-do                       (title)     |
+|  To-do                      (title)      |
 |                                          |
 |  [ What needs doing?        ] [ Add ]    |
 |                                          |
-|  ( ) Buy milk                       [x]  |
-|  (✓) Pay bill  (struck through, muted)[x]|
-|  ( ) Call mum                       [x]  |
+|  [ ] Buy milk                        ×   |
+|  [x] Pay bill  (struck through, muted)  ×|
+|  [ ] Call mum                        ×   |
 |                                          |
 |  2 of 3 left     (small, muted)          |
 +------------------------------------------+
 ```
-- Centered column, max width 32rem, 1.5rem side padding on mobile.
+- Single centred column; the input row sits above the list.
+- Maximum content width. Platform difference: web 32rem (512 px at default text size); Android 480dp.
+- Side padding. Platform difference: web 1.5rem (stated for mobile; code applies it at all widths); Android 16dp, or 24dp on width of 600dp or more.
+- Platform difference: web is a single fluid column that works from 320 px width up, and the Add button stays beside the input at 320 px (input flexes).
+- Platform difference: Android uses a single scrolling list, respects system bars (edge-to-edge insets) and the on-screen keyboard (the input stays visible), and uses the same single column in portrait and landscape.
 - Empty state: muted text "Nothing to do. Add your first item above."
-- The "n of m left" line is a counter derived from the list; it adds no new feature [P, confirm].
-- Delete is a small "×" button at the row end with an accessible name "Delete <item text>".
-- No confirmation dialog on delete (PRD has no undo; list is trivial). [P]
+- The "n of m left" counter is derived from the list; it adds no new feature. With no items it is not shown (web: code).
+- Delete is a "×" control at the row end with the accessible name "Delete <item text>".
+- No confirmation on delete (no undo in the PRD; list is trivial).
+- Platform difference: Android draws "×" as the text character or a core icon already in the Compose Material core set; the "extended icons" library is not used (code uses the text character, as web does).
+- Notice position. Platform difference: web, between the input row and the list (code); Android, muted small text under the list heading, above the input row.
 
 ## 3. Visual style [P]
-- Font: system font stack (`system-ui, -apple-system, "Segoe UI", sans-serif`); no web fonts (PRD: no network).
-- Sizes: title 1.5rem, body 1rem, meta 0.875rem. Line height 1.5. Row height at least 44 px for touch.
-- Colours (light / dark via `prefers-color-scheme`, no toggle):
-
-| Token | Light | Dark |
-|---|---|---|
-| background | #fafafa | #141414 |
-| text | #1a1a1a | #ececec |
-| muted | #666666 | #a0a0a0 |
-| accent | #2b6a58 | #6fc4aa |
-| border | #8a8a8a (inputs/controls) | #7a7a7a |
-
-- Contrast [V]: text 16.7:1 light / 15.6:1 dark; muted 5.5:1 / 7.0:1; accent 6.1:1 / 8.9:1; control borders 3.3:1 / 4.3:1; white on accent button 6.4:1. All meet WCAG AA (text 4.5:1, UI components 3:1).
+- Font: the system default font; no bundled or web fonts. Platform difference: web uses the stack `system-ui, -apple-system, "Segoe UI", sans-serif` (PRD: no network). The HQ standard asks for a bundled font: PRD open question 2.
+- Sizes: title 24, body 16, meta 14. Platform difference: web in rem (1.5rem, 1rem, 0.875rem) with line height 1.5; Android in sp, scaling with the system font size up to 200% without clipping, rows growing in height.
+- Colours: the same tokens on all platforms, light and dark following the system setting, no in-app toggle. The token table and contrast figures are in [DESIGN-SYSTEM](DESIGN-SYSTEM.md), section 1.
 - Completed item: text struck through and muted, checkbox checked. State is never conveyed by colour alone.
+- Shape and touch sizes: see DESIGN-SYSTEM. Platform difference: Android has small corner radius (4-8dp) and no shadows beyond the system defaults of the chosen components; web design states no radius (code uses 6px).
 
 ## 4. Interaction [P]
-- Enter in the input adds the item; the input is cleared and keeps focus.
-- Empty or whitespace-only input: nothing is added, input stays focused (PRD FR-5). Optional subtle hint under the input; no dialog.
-- Text over 200 characters: input has `maxlength=200`, so it can't be exceeded (FR-7).
-- Checkbox toggles complete (FR-2); the label text is clickable.
-- Delete via the × button (FR-3); after deleting, focus moves to the input.
-- Corrupted/unavailable storage (FR-9): app starts empty; shows a small muted notice "Saved items could not be loaded." [P, confirm]
+- Add (FR-1): the Add button, or the keyboard. Platform difference: web, Enter in the input; Android, the keyboard action key ("Done").
+- After a successful add the input is cleared and keeps focus. Platform difference: Android exception (APR-017): when there is so little height that the list is left out while the keyboard is open (a landscape phone), a successful add closes the keyboard and scrolls the list to the new item. A rejected add keeps focus and the keyboard. Other layouts keep the keyboard open.
+- Scrolling on add. Platform difference: Android, in every layout a successful add scrolls the list to the new item (APR-018); a rejected add, loading, toggling and deleting do not scroll. Web: not stated (the code does no scrolling).
+- Platform difference: Android (APR-019): if the keyboard opens after an add and would hide the list (adding on a landscape phone with the keyboard closed), it is closed, once, so the new item stays visible. Dragging the list stops it from following the new item.
+- Empty or whitespace-only input (FR-5): nothing is added, the input keeps focus, no dialog. Platform difference: web may show an optional subtle hint under the input (not implemented; nothing is shown).
+- Text over 200 characters (FR-7). Platform difference: web, the input has `maxlength=200`, so it cannot be exceeded; Android, typing beyond 200 is not accepted; the text is not silently cut after entry.
+- Complete / un-complete (FR-2): the checkbox or the item text toggles. Platform difference: web, focus stays on that item's checkbox; Android, not stated.
+- Delete via "×" (FR-3); afterwards focus returns to the input. Platform difference: Android (APR-019), except where the keyboard would hide the list (less than 480dp of height without the keyboard, such as a landscape phone): focus is not moved and the keyboard does not open.
+- Notices (FR-9, FR-10), muted small text: "Saved items could not be loaded." and "Changes could not be saved."; both clear on the next successful save. Platform difference: web shows one notice at a time (code); Android can show both.
+- Platform difference: web, the delete "×" is muted and takes the text colour on hover (code).
+- Platform difference: Android (NFR-15/AC-10): after rotation the list and typed text are unchanged.
 
 ## 5. Accessibility [P]
-- Real `<form>`, `<label>` (visually hidden is acceptable for the input), `<ul>` of `<li>`s with `<input type=checkbox>`.
-- Visible focus outline on all controls (2 px accent, offset 2 px).
-- Counter and notice in an `aria-live="polite"` region.
-- Touch targets at least 44x44 px; supports zoom to 200% without horizontal scrolling.
-- Respects `prefers-reduced-motion`.
+- Platform difference: web uses a real `<form>`, `<label>` (visually hidden is acceptable for the input) and `<ul>` of `<li>`s with `<input type=checkbox>`.
+- Platform difference: on Android every control has a TalkBack label; each row reads as "<text>, checkbox, checked/not checked" and exposes a "Delete" action with the item name.
+- Visible focus on all controls. Platform difference: web, 2 px accent outline, offset 2 px; Android, system default, plus a 2dp accent outline where Compose does not draw one, for keyboard and switch access.
+- The counter and notices are announced politely (web: `aria-live="polite"` region; Android: live region semantics).
+- Touch targets. Platform difference: web at least 44x44 px; Android at least 48dp x 48dp for the checkbox row, the delete control and the Add button.
+- Large text. Platform difference: web supports zoom to 200% without horizontal scrolling; Android supports 200% font size without clipping.
+- Reduced motion. Platform difference: web respects `prefers-reduced-motion`; Android respects the system "remove animations" setting (the design uses no custom animation).
+- Platform difference: Android focus order is input, Add, list rows (checkbox, delete). Web: not stated.
 
-## 6. Responsive [P]
-Single fluid column; works from 320 px width up. Add button stays beside the input at 320 px (input flexes).
+## 6. Out of scope
+Theme toggle, icons beyond "×", animations (beyond the web transition in section 1), editing, filters, drag-and-drop (PRD out-of-scope list). Platform difference: Android also lists dynamic colour and tablet layouts.
 
-## 7. Out of scope
-Theme toggle, icons, animations, editing, filters, drag-and-drop (PRD out-of-scope list).
+## 7. Unknowns [U]
+- Target browser versions (web): the design uses only widely supported CSS (flex, custom properties, `prefers-color-scheme`).
+- Android design v1 left two points to the plan and testing: component choice (the code uses Material 3) and focus-ring behaviour for keyboard/switch access in Compose (see the Android test results).
+- Open questions are listed in the PRD, section 9.
 
-## 8. Unknowns [U]
-Target browser versions (PRD unknown): design uses only widely supported CSS (flex, custom properties, `prefers-color-scheme`).
+## 8. Earlier decisions
+Approved with v1 (APR-002 web, APR-010 Android): the "n of m left" counter, delete without confirmation, the notices' wording and clearing rules, the palette, and reuse of the web design language on Android with no dynamic colour.
 
-## 9. Decisions for the user
-1. Approve the "n of m left" counter, or remove it.
-2. Approve the unconfirmed delete, or ask for a confirm step.
-3. Approve the "Saved items could not be loaded." notice, or keep silent fallback.
-4. Approve the palette above, or request another accent colour.
-
-## 10. Clarifications (2026-12-21, from the TASK-001 review; no design change)
-- Dark-mode "Add" button: text `#141414` on accent `#6fc4aa` (about 8.9:1, computed from the palette in section 3). The light-mode button is white on `#2b6a58` (6.4:1).
-- The optional hint for empty input (section 4) is not implemented; nothing is shown, as the design allows.
-- Notices: "Saved items could not be loaded." and "Changes could not be saved." (the latter approved by the user 2026-12-21) are cleared by the next successful save.
-- Keyboard: after toggling an item, focus stays on that item's checkbox (fixed in fix round 1).
+## 9. Wording
+| String | Where |
+|---|---|
+| "To-do" | Title. Web page title and Android app name too (code) |
+| "What needs doing?" | Input placeholder |
+| "Add" | Button |
+| "Nothing to do. Add your first item above." | Empty state |
+| "n of m left" | Counter |
+| "Delete <item text>" | Accessible name of the delete control (Android: also the row's delete action) |
+| "Saved items could not be loaded." | Notice |
+| "Changes could not be saved." | Notice |
+| "New item" | Platform difference: web only, the hidden input label (code) |
